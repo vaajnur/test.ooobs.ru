@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM + 1С — объединение клиентов</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; background: #0f172a; color: #e2e8f0; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .sub { color: #94a3b8; margin-bottom: 20px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .stat { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+    .stat b { display: block; font-size: 24px; }
+    .stat span { color: #94a3b8; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #334155; vertical-align: top; }
+    th { background: #334155; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #cbd5e1; }
+    tr:last-child td { border-bottom: 0; }
+    .amount { text-align: right; white-space: nowrap; }
+    .tag { display: inline-block; padding: 1px 6px; border-radius: 6px; background: #0ea5e9; color: #082f49; font-size: 11px; margin-right: 4px; }
+    .tag.erp { background: #a3e635; color: #1a2e05; }
+    .empty { color: #64748b; }
+    .err { color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <h1>Объединение клиентов CRM + 1С</h1>
+  <div class="sub">Данные обоих источников, служебные контакты исключены из объединения.</div>
+  <div class="stats" id="stats"></div>
+  <table>
+    <thead>
+      <tr><th>Клиент</th><th>Телефоны</th><th>E-mail</th><th>Источники</th><th class="amount">Сумма, ₽</th></tr>
+    </thead>
+    <tbody id="rows"><tr><td colspan="5" class="empty">Загрузка…</td></tr></tbody>
+  </table>
+  <p class="sub" style="margin-top:16px">JSON: <a href="/" style="color:#38bdf8">/</a></p>
+  <script src="/app.js"></script>
+</body>
+</html>
